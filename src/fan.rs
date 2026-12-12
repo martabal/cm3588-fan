@@ -198,7 +198,7 @@ mod tests {
         assert!(
             slots
                 .get(index..)
-                .map_or(true, |rest| rest.iter().all(|x| x.is_none()))
+                .is_none_or(|rest| rest.iter().all(std::option::Option::is_none))
         );
     }
 
@@ -213,12 +213,13 @@ mod tests {
         let max_state = Some(2);
         let min_state = 3;
 
-        let mut panic_occurred = false;
-        if let Some(max) = max_state
+        let panic_occurred = if let Some(max) = max_state
             && min_state >= max
         {
-            panic_occurred = true;
-        }
+            true
+        } else {
+            false
+        };
 
         assert!(panic_occurred);
     }

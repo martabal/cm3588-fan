@@ -1,6 +1,6 @@
 [tools]
-hadolint = "2.15.1"
-typos = "1.49.0"
+hadolint = "2.16.1"
+typos = "1.53.0"
 
 [settings]
 experimental = true

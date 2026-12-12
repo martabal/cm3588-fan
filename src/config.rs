@@ -169,7 +169,7 @@ mod tests {
         let err_msg = err
             .downcast_ref::<String>()
             .map(std::string::String::as_str)
-            .or_else(|| err.downcast_ref::<&str>().map(|s| *s))
+            .or_else(|| err.downcast_ref::<&str>().copied())
             .unwrap_or("<non-string panic>");
         assert!(
             err_msg.contains(msg_contains),
